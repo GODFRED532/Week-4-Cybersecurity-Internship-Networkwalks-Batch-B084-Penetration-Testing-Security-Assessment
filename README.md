@@ -1,240 +1,155 @@
 # Week 4 Cybersecurity Internship — Penetration Testing & Security Assessment
 
-![Cybersecurity Assessment](01-homepage_001.png)
+![Mediroza General Hospital homepage — reconnaissance evidence](01-homepage_001.png)
 
-## 📋 Project Overview
+*Figure 1 — The public-facing hospital homepage reviewed during initial web reconnaissance.*
 
-This repository documents the **Week 4 practical cybersecurity assessment** completed during the Networkwalks Cybersecurity Internship, **Batch B084**.
+## Project Overview
 
-The assessment focuses on the web security posture of **Mediroza General Hospital**, including public-facing web reconnaissance, patient and staff portal security analysis, PDF/document protection testing, TLS configuration, HTTP security headers, and public data exposure assessment.
+This repository documents the **Week 4 practical cybersecurity assessment** completed during the Networkwalks Cybersecurity Internship, **Batch B084**. The work focuses on the web security posture of **Mediroza General Hospital** and records evidence from public-facing web reconnaissance, patient and staff portal reviews, TLS/HTTPS inspection, PDF and document protection testing, and public data exposure assessment.
 
-> **Scope and Authorization:** This project is presented for educational and authorized security-assessment purposes only. All testing documentation and evidence should be handled responsibly and without accessing, collecting, or publishing sensitive information.
+> **Scope and authorization:** This material is intended for educational and authorized defensive security assessment. Handle all evidence responsibly, and do not use it to access, disclose, or disrupt systems or data without authorization.
 
----
+## Assessment Objectives
 
-## 🎯 Assessment Objectives
+- Identify publicly accessible assets and exposed services.
+- Review patient and staff portal authentication surfaces.
+- Examine HTTP response headers and browser security controls.
+- Validate TLS certificate and HTTPS configuration.
+- Assess PDF document encryption, permissions, and metadata exposure.
+- Review potentially sensitive information that may be publicly accessible.
+- Document evidence, risks, and appropriate remediation considerations.
 
-The main objectives of this project are to:
-
-- Identify publicly accessible assets and exposed services
-- Review patient and staff portal authentication surfaces
-- Examine HTTP response headers and browser security controls
-- Validate TLS certificate and HTTPS configuration
-- Test whether PDF documents have meaningful encryption or access controls
-- Identify potentially sensitive public data exposure
-- Document findings, evidence, risks, and remediation recommendations
-
----
-
-## 🔍 Assessment Areas
+## Assessment Areas and Evidence
 
 ### 1. Web Reconnaissance
 
-Public-facing information was reviewed to establish the application surface, including:
+Publicly available website pages and related configuration were reviewed to understand the application surface, including the homepage, login portals, public documents, HTTPS configuration, response headers, and TLS certificate details.
 
-- Website homepage
-- Login portals
-- Authentication-related pages
-- Public documents
-- HTTP/HTTPS configuration
-- Security headers
-- TLS certificate details
+![Mediroza General Hospital homepage](01-homepage_001.png)
 
-**Evidence:**
-
-- [Homepage Screenshot](01-homepage_001.png)
+*Figure 1 — Public-facing homepage captured as an initial reconnaissance reference.*
 
 ### 2. Patient Portal Security
 
-The patient portal was reviewed for security-relevant behavior, including:
+The patient portal review considered the login surface, response/source information, security-related HTTP headers, HTTPS use, and controls relevant to browser and session security.
 
-- Authentication page exposure
-- Security response headers
-- Source-page information disclosure
-- HTTPS and certificate usage
-- Secure session and browser controls
+![Patient portal login page](02-patient-login.png)
 
-**Evidence:**
+*Figure 2 — Patient portal login interface reviewed as part of the authentication-surface assessment.*
 
-- [Patient Login](02-patient-login.png)
-- [Patient Response Source](04-patient-response-source.png)
-- [Patient Security Headers](05-patient-security-headers.png)
-- [Additional Header Evidence](05-patient-security-headers_000.png)
+![Patient portal response and source evidence](04-patient-response-source.png)
+
+*Figure 3 — Patient portal response/source inspection used to review information exposed to a visitor.*
+
+![Patient portal security headers](05-patient-security-headers.png)
+
+*Figure 4 — Patient portal HTTP security-header evidence, reviewed for controls such as content security policy, framing protection, cache behavior, and HSTS.*
+
+![Additional patient portal header evidence](05-patient-security-headers_000.png)
+
+*Figure 5 — Supplementary capture supporting the patient portal header review.*
 
 ### 3. Staff Portal Security
 
-The staff login portal was examined as a high-risk administrative interface.
+The staff login interface was reviewed as an important administrative authentication surface. Considerations included HTTPS enforcement, response-header protections, cookie attributes, and other browser security controls.
 
-**Evidence:**
+![Staff portal login page](03-staff-login.png)
 
-- [Staff Login](03-staff-login.png)
-- [Staff Security Headers](06-staff-security-headers.png)
+*Figure 6 — Staff portal login interface documented during the staff-facing portal review.*
 
-Key review considerations included:
+![Staff portal security headers](06-staff-security-headers.png)
 
-- HTTPS enforcement
-- HSTS availability
-- Content Security Policy
-- X-Frame-Options or frame-ancestors protection
-- Referrer Policy
-- Cache-control behavior
-- Cookie security attributes
+*Figure 7 — Staff portal HTTP security-header evidence reviewed for protective browser and transport controls.*
 
-### 4. TLS/HTTPS Assessment
+### 4. TLS and HTTPS Assessment
 
-The target website's encryption and certificate configuration was documented.
+The TLS evidence was reviewed to document certificate details and assess HTTPS availability and configuration. Relevant review areas include certificate validity and trust, protocol/cipher posture, and redirect behavior.
 
-**Evidence:**
+![TLS certificate evidence](07-tls-certificate.png)
 
-- [TLS Certificate](07-tls-certificate.png)
+*Figure 8 — TLS certificate evidence collected for the HTTPS and transport-security review.*
 
-Areas reviewed:
+### 5. PDF Encryption and Document Protection
 
-- Certificate issuer and validity
-- HTTPS availability
-- Certificate trust
-- Protocol and cipher posture
-- Redirect behavior
-
-### 5. PDF Encryption & Document Protection
-
-Publicly available PDF and document resources were assessed for:
-
-- Password protection
-- Permission restrictions
-- Encryption and access controls
-- Metadata exposure
-- Sensitive information disclosure
+Publicly available PDF and document resources were assessed for password protection, permission restrictions, encryption and access controls, metadata exposure, and potentially sensitive information. Protecting documents should rely on appropriate access controls and encryption rather than obscurity.
 
 ### 6. Public Data Exposure
 
-Publicly indexed or accessible information was reviewed to determine whether confidential or sensitive data could be exposed, including:
+Publicly accessible and indexed information was reviewed for potential exposure of personal information, internal system details, directory structures, documents, or configuration metadata. Sensitive findings should be handled through authorized reporting and responsible disclosure channels.
 
-- Personal patient or staff information
-- Internal system details
-- Directory structures
-- Publicly accessible documents
-- Configuration or application metadata
+## Tools and Techniques
 
----
+The assessment used standard defensive review techniques, including browser developer tools, HTTP response-header inspection, TLS certificate inspection, source/response review, public document review, manual portal analysis, and risk-based findings analysis.
 
-## 🛠️ Tools and Techniques
+## General Risk Categories Considered
 
-The assessment used standard reconnaissance and web security techniques, including:
-
-- Browser developer tools
-- HTTP header inspection
-- TLS certificate inspection
-- Source-code review
-- Publicly accessible document review
-- Manual portal analysis
-- Security header validation
-- Risk-based findings analysis
-
----
-
-## 🚨 General Risk Categories
-
-Potentially relevant findings may include:
-
-| Risk Category | Typical Impact |
+| Risk category | Potential impact |
 |---|---|
-| Missing security headers | Increased exposure to clickjacking, script injection, and data leakage |
-| Weak TLS configuration | Potential interception or downgrade risk |
-| Public document exposure | Unauthorized access to sensitive or confidential records |
-| Portal information disclosure | Assists attackers with user enumeration or reconnaissance |
-| Insecure cookie settings | Higher session and authentication risk |
-| Unencrypted PDFs | Unauthorized reading or document redistribution |
+| Missing or weak security headers | Reduced browser-side protections and increased exposure to common web risks. |
+| Weak TLS configuration | Reduced confidentiality or integrity of data in transit. |
+| Public document exposure | Unauthorized access to confidential records or metadata. |
+| Portal information disclosure | Unnecessary information that may aid further reconnaissance. |
+| Insecure cookie settings | Increased session exposure. |
+| Insufficient document protection | Unauthorized reading or redistribution of documents. |
 
-> Actual severity must be confirmed through controlled validation and in the context of the target environment.
+Actual severity must be confirmed through authorized, controlled validation and in the context of the target environment. The screenshots in this repository are assessment evidence; they should not be interpreted on their own as proof of a specific vulnerability.
 
----
-
-## 🛡️ Recommended Remediation
+## Recommended Remediation
 
 ### Web and Portal Security
 
-- Enforce HTTPS across every application and asset
-- Redirect all HTTP requests to HTTPS
-- Deploy HTTP Strict Transport Security (HSTS)
-- Add a strong Content Security Policy (CSP)
-- Implement anti-framing protections
-- Configure secure cache-control policies
-- Apply `Secure`, `HttpOnly`, and appropriate `SameSite` attributes to cookies
-- Avoid unnecessary information disclosure in response headers and source code
+- Enforce HTTPS across applications and assets, and redirect HTTP requests to HTTPS.
+- Deploy HSTS and a carefully tested Content Security Policy.
+- Apply anti-framing protections and appropriate cache-control policies.
+- Configure cookies with `Secure`, `HttpOnly`, and suitable `SameSite` attributes.
+- Avoid unnecessary information disclosure in response headers and page source.
 
 ### Authentication
 
-- Enforce strong password policies
-- Add multi-factor authentication for patient and staff accounts
-- Implement account lockout or rate limiting
-- Monitor failed authentication attempts
-- Protect password-reset and recovery workflows
-- Use least-privilege access controls
-- Log and alert on suspicious login activity
+- Enforce strong password policies and multi-factor authentication where appropriate.
+- Apply rate limiting and protections for password-reset and recovery workflows.
+- Use least-privilege access controls and monitor suspicious authentication activity.
 
 ### PDF and Document Protection
 
-- Store documents using strong access controls rather than relying only on PDF passwords
-- Restrict document access to authorized users
-- Apply document-level encryption and digital rights management where appropriate
-- Remove sensitive metadata before publication
-- Review downloaded documents for confidentiality markings
-- Enable audit logging for document access
+- Restrict document access to authorized users instead of relying only on PDF passwords.
+- Use appropriate encryption and document controls for sensitive material.
+- Remove sensitive metadata before publication and audit document access where applicable.
 
 ### Public Data Protection
 
-- Remove sensitive data from public web directories and document indexes
-- Review search-engine indexing and robots directives
-- Use data classification and data-loss prevention controls
-- Conduct regular public-asset and breach-exposure reviews
-- Establish a documented incident-response and disclosure process
+- Remove sensitive data from public directories and document indexes.
+- Review search-engine indexing and public asset exposure.
+- Apply data classification and data-loss prevention practices.
+- Maintain a documented incident-response and responsible-disclosure process.
 
----
+## Repository Evidence
 
-## 📁 Repository Evidence
+All eight image files in the repository are embedded above in the relevant assessment sections. Use the captions to understand what each capture documents.
 
-| File | Description |
+| Image | Assessment evidence |
 |---|---|
-| `01-homepage_001.png` | Public-facing homepage evidence |
-| `02-patient-login.png` | Patient portal login screenshot |
-| `03-staff-login.png` | Staff portal login screenshot |
-| `04-patient-response-source.png` | Patient portal source/response evidence |
-| `05-patient-security-headers.png` | Patient portal security-header analysis |
-| `05-patient-security-headers_000.png` | Additional patient header evidence |
-| `06-staff-security-headers.png` | Staff portal security-header evidence |
-| `07-tls-certificate.png` | TLS certificate evidence |
+| `01-homepage_001.png` | Public-facing homepage and initial reconnaissance reference. |
+| `02-patient-login.png` | Patient portal login interface. |
+| `03-staff-login.png` | Staff portal login interface. |
+| `04-patient-response-source.png` | Patient portal response/source inspection. |
+| `05-patient-security-headers.png` | Patient portal security-header evidence. |
+| `05-patient-security-headers_000.png` | Supplementary patient portal header evidence. |
+| `06-staff-security-headers.png` | Staff portal security-header evidence. |
+| `07-tls-certificate.png` | TLS certificate and HTTPS assessment evidence. |
 
----
+## Conclusion
 
-## 📈 Conclusion
+This Week 4 assessment documents practical work in healthcare web reconnaissance and security review. It brings together evidence from the hospital homepage, patient and staff portals, response headers, TLS configuration, document protection, and public data exposure assessment. The evidence is intended to support responsible analysis, prioritization, and remediation of security controls.
 
-This Week 4 assessment applies structured penetration-testing and security-review concepts to a healthcare web environment. The project demonstrates practical experience in reconnaissance, HTTPS/TLS review, portal security analysis, HTTP security headers, document protection, and public data exposure assessment.
+## Ethical Use
 
-The collected evidence should be used to prioritize remediation, validate that security controls are effective, and help healthcare systems protect patient privacy and organizational data.
+This repository is intended for cybersecurity internship learning, authorized security assessment, defensive analysis, academic documentation, and security awareness. Do not use the techniques or evidence for unauthorized access, data theft, exploitation, or disruption.
 
----
+## Author
 
-## ⚖️ Ethical Use
-
-This repository is intended only for:
-
-- Cybersecurity internship learning
-- Authorized security assessment
-- Defensive security analysis
-- Academic documentation
-- Security awareness and improvement
-
-Do not use the techniques or evidence in this repository for unauthorized access, data theft, exploitation, or disruption.
-
----
-
-## 👤 Author
-
-**GODFRED532**
-
+**GODFRED532**  
 GitHub: [@GODFRED532](https://github.com/GODFRED532)
-
-## 🔗 Project Repository
 
 [View this project on GitHub](https://github.com/GODFRED532/Week-4-Cybersecurity-Internship-Networkwalks-Batch-B084-Penetration-Testing-Security-Assessment)
